@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ML/AI Topic Registration — MCA</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--nv:#0D1B3E;--cy:#00C2CB;--cy2:#00A0A8;--go:#F5A623;--gr:#8A9AB8;--bd:#2D3748}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--nv);color:#fff;min-height:100vh}
+.pg{max-width:720px;margin:0 auto;padding:36px 18px 80px}
+.hd{text-align:center;margin-bottom:36px}
+.bge{display:inline-block;background:rgba(0,194,203,.15);border:1px solid rgba(0,194,203,.3);color:var(--cy);font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:6px 16px;border-radius:20px;margin-bottom:16px}
+h1{font-family:'Syne',sans-serif;font-size:clamp(24px,5vw,40px);font-weight:800;line-height:1.1;margin-bottom:10px;background:linear-gradient(135deg,#fff 0%,var(--cy) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sub{color:var(--gr);font-size:14px;font-weight:300;line-height:1.7}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:28px}
+.st{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px;text-align:center}
+.sn{font-family:'Syne',sans-serif;font-size:24px;font-weight:700;line-height:1;margin-bottom:3px}
+.sl{font-size:10px;color:var(--gr);text-transform:uppercase;letter-spacing:1px}
+.av{color:var(--cy)}.tk{color:var(--go)}.tot{color:#fff}
+.card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:28px}
+.sec{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--cy);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid rgba(0,194,203,.2)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fg{margin-bottom:16px}
+label{display:block;font-size:11px;font-weight:500;color:var(--gr);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+label span{color:var(--cy)}
+input,select{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:10px 13px;color:#fff;font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:border-color .2s}
+input::placeholder{color:rgba(255,255,255,.25)}
+input:focus,select:focus{border-color:var(--cy)}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238A9AB8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;cursor:pointer;appearance:none}
+select option{background:#1a2b4a;color:#fff}
+.mh{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.mb{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.mb1{background:var(--cy);color:var(--nv)}.mb2{background:rgba(0,194,203,.2);color:var(--cy);border:1px solid rgba(0,194,203,.4)}.mb3{background:rgba(0,194,203,.1);color:var(--cy);border:1px solid rgba(0,194,203,.2)}
+.ml{font-size:13px;font-weight:500}.mo{font-size:11px;color:var(--gr)}
+hr{border:none;border-top:1px solid rgba(255,255,255,.07);margin:20px 0}
+.ti{display:flex;align-items:center;gap:8px;padding:8px 11px;border-radius:7px;margin-bottom:4px;font-size:12px}
+.ti.a{background:rgba(15,110,84,.1);border:1px solid rgba(15,110,84,.2)}
+.ti.t{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);opacity:.5}
+.td{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.td.a{background:#2DD4BF}.td.t{background:var(--gr)}
+.tn{flex:1}
+.tc{font-size:10px;padding:2px 6px;border-radius:8px;font-weight:500}
+.cc{background:rgba(26,58,110,.6);color:#7EB8F7}.ca{background:rgba(15,110,84,.4);color:#5DCAA5}.ce{background:rgba(133,79,11,.4);color:#FAC775}.cet{background:rgba(124,58,237,.3);color:#C4B5FD}.cf{background:rgba(153,60,29,.4);color:#F0997B}
+.bh{display:flex;align-items:center;margin-bottom:10px}
+.rb{background:none;border:1px solid rgba(0,194,203,.3);color:var(--cy);font-size:10px;padding:3px 9px;border-radius:5px;cursor:pointer;font-family:'DM Sans',sans-serif;margin-left:auto}
+.lg{display:flex;gap:12px;margin-bottom:10px;font-size:11px;color:var(--gr);align-items:center}
+.ld{width:7px;height:7px;border-radius:50%}
+.sbtn{width:100%;margin-top:20px;padding:14px;background:var(--cy);color:var(--nv);border:none;border-radius:11px;font-family:'Syne',sans-serif;font-size:15px;font-weight:700;letter-spacing:1px;cursor:pointer;transition:background .2s}
+.sbtn:hover{background:var(--cy2)}.sbtn:disabled{background:rgba(0,194,203,.3);cursor:not-allowed}
+.ae{border-radius:9px;padding:12px 14px;font-size:13px;line-height:1.6;margin-top:12px;display:none}
+.ae.show{display:block}
+.ae-e{background:rgba(224,75,74,.1);border:1px solid rgba(224,75,74,.3);color:#FCA5A5}
+.at{font-family:'Syne',sans-serif;font-weight:700;font-size:14px;margin-bottom:4px}
+.sc{display:none;text-align:center;padding:32px 16px}
+.sc.show{display:block}
+.si{width:64px;height:64px;background:rgba(15,110,84,.2);border:2px solid rgba(45,212,191,.4);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:26px}
+.sc h2{font-family:'Syne',sans-serif;font-size:21px;font-weight:700;color:#2DD4BF;margin-bottom:7px}
+.sc p{color:var(--gr);font-size:13px;line-height:1.7}
+.sb{background:rgba(0,194,203,.1);border:1px solid rgba(0,194,203,.25);border-radius:11px;padding:13px 16px;margin:16px 0;text-align:left}
+.sbl{font-size:10px;color:var(--gr);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}
+.sbn{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--cy)}
+.ft{text-align:center;margin-top:28px;color:rgba(138,154,184,.4);font-size:11px}
+.sp{display:inline-block;width:13px;height:13px;border:2px solid rgba(0,194,203,.2);border-top-color:var(--cy);border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:5px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:500px){.row{grid-template-columns:1fr}.card{padding:18px 14px}}
+</style>
+</head>
+<body>
+<div class="pg">
+  <div class="hd">
+    <div class="bge">MCA · Department of Computer Science</div>
+    <h1>ML/AI Presentation<br>Topic Registration</h1>
+    <p class="sub">Register your team and claim your topic. Available topics update in real time.</p>
+  </div>
+
+  <div class="stats">
+    <div class="st"><div class="sn av" id="n-av">30</div><div class="sl">Available</div></div>
+    <div class="st"><div class="sn tk" id="n-tk">0</div><div class="sl">Taken</div></div>
+    <div class="st"><div class="sn tot">30</div><div class="sl">Total</div></div>
+  </div>
+
+  <div class="card" id="fc">
+    <div class="sec">Team Details</div>
+
+    <div style="margin-bottom:18px">
+      <div class="mh"><div class="mb mb1">1</div><span class="ml">Member 1</span>&nbsp;<span class="mo">(required)</span></div>
+      <div class="row">
+        <div class="fg"><label>Full Name <span>*</span></label><input id="m1n" type="text" placeholder="e.g. Priya Sharma"></div>
+        <div class="fg"><label>Roll Number <span>*</span></label><input id="m1r" type="text" placeholder="e.g. MCA/2024/001"></div>
+      </div>
+    </div>
+    <div style="margin-bottom:18px">
+      <div class="mh"><div class="mb mb2">2</div><span class="ml">Member 2</span>&nbsp;<span class="mo">(optional)</span></div>
+      <div class="row">
+        <div class="fg"><label>Full Name</label><input id="m2n" type="text" placeholder="e.g. Rahul Das"></div>
+        <div class="fg"><label>Roll Number</label><input id="m2r" type="text" placeholder="e.g. MCA/2024/002"></div>
+      </div>
+    </div>
+    <div style="margin-bottom:18px">
+      <div class="mh"><div class="mb mb3">3</div><span class="ml">Member 3</span>&nbsp;<span class="mo">(optional)</span></div>
+      <div class="row">
+        <div class="fg"><label>Full Name</label><input id="m3n" type="text" placeholder="e.g. Anjali Singh"></div>
+        <div class="fg"><label>Roll Number</label><input id="m3r" type="text" placeholder="e.g. MCA/2024/003"></div>
+      </div>
+    </div>
+    <div class="fg"><label>Team Email <span>*</span></label><input id="em" type="email" placeholder="e.g. yourname@gmail.com"></div>
+
+    <hr>
+    <div class="sec">Topic Selection</div>
+    <div class="fg"><label>Primary Topic <span>*</span></label><select id="pt"><option value="">— Select your topic —</option></select></div>
+    <div class="fg"><label>Backup Topic <span>*</span></label><select id="bt"><option value="">— Select a backup topic —</option></select></div>
+
+    <hr>
+    <div class="bh">
+      <div class="sec" style="margin:0;border:none;padding:0">Live Status</div>
+      <button class="rb" onclick="refresh()">↻ Refresh</button>
+    </div>
+    <div class="lg">
+      <div style="display:flex;align-items:center;gap:5px"><div class="ld" style="background:#2DD4BF"></div>Available</div>
+      <div style="display:flex;align-items:center;gap:5px"><div class="ld" style="background:var(--gr)"></div>Taken</div>
+      <span id="st-msg" style="font-size:11px;color:var(--cy)"></span>
+    </div>
+    <div id="board"></div>
+
+    <div class="ae ae-e" id="ae"><div class="at" id="ae-t">Error</div><div id="ae-m"></div></div>
+    <button class="sbtn" id="sbtn" onclick="go()">Register My Team</button>
+  </div>
+
+  <div class="card sc" id="sc">
+    <div class="si">✓</div>
+    <h2>Topic Confirmed!</h2>
+    <p>Your team has been registered. A confirmation email has been sent.</p>
+    <div class="sb"><div class="sbl">Your Topic</div><div class="sbn" id="sc-t"></div></div>
+    <p id="sc-x" style="font-size:12px;color:var(--gr);margin-top:6px"></p>
+  </div>
+
+  <div class="ft">ML/AI Presentation Series · MCA Programme · Department of Computer Science</div>
+</div>
+
+<script>
+const AS = "https://script.google.com/macros/s/AKfycbyzf5MsJWIqdD0K7hsu-JSLjxoQhUU9BqtDG9rlhKRwRNcadC_ZvW1lUwWHFzkS1o2VUQ/exec";
+
+const TOPICS = [
+  {id:"1", n:"Transformers & Attention Mechanisms", c:"Core"},
+  {id:"2", n:"Large Language Models (LLMs) - How They Work", c:"Core"},
+  {id:"3", n:"Prompt Engineering & Prompt Tuning", c:"Applied"},
+  {id:"4", n:"RAG - Retrieval-Augmented Generation", c:"Applied"},
+  {id:"5", n:"Agentic AI & Multi-Agent Systems", c:"Emerging"},
+  {id:"6", n:"Fine-Tuning vs. Full Training - LoRA, QLoRA", c:"Core"},
+  {id:"7", n:"Computer Vision with CNNs & Vision Transformers", c:"Core"},
+  {id:"8", n:"Generative AI - GANs, Diffusion Models", c:"Core"},
+  {id:"9", n:"AI in Healthcare - Diagnostics & Drug Discovery", c:"Applied"},
+  {id:"10",n:"NLP for Indian Languages - Vernacular AI", c:"Applied"},
+  {id:"11",n:"Federated Learning & Privacy-Preserving ML", c:"Emerging"},
+  {id:"12",n:"Explainable AI (XAI) - Interpretability", c:"Ethics"},
+  {id:"13",n:"Edge AI & TinyML", c:"Applied"},
+  {id:"14",n:"Reinforcement Learning from Human Feedback (RLHF)", c:"Core"},
+  {id:"15",n:"AI for Climate & Sustainability Analytics", c:"Applied"},
+  {id:"16",n:"Time Series Forecasting with ML/DL", c:"Applied"},
+  {id:"17",n:"Multimodal AI - Vision + Language + Audio", c:"Emerging"},
+  {id:"18",n:"AutoML & Neural Architecture Search (NAS)", c:"Applied"},
+  {id:"19",n:"AI in Agriculture - Crop Disease & Yield Prediction", c:"Applied"},
+  {id:"20",n:"Graph Neural Networks (GNNs)", c:"Core"},
+  {id:"21",n:"AI for Cybersecurity - Anomaly & Threat Detection", c:"Applied"},
+  {id:"22",n:"Speech Recognition & Voice AI in Indian Context", c:"Applied"},
+  {id:"23",n:"AI Regulation, Ethics & Responsible AI", c:"Ethics"},
+  {id:"24",n:"Recommendation Systems - Beyond Netflix", c:"Applied"},
+  {id:"25",n:"Quantum ML - Intersection of Quantum Computing & AI", c:"Frontier"},
+  {id:"26",n:"AI Agents & Autonomous Decision Making", c:"Emerging"},
+  {id:"27",n:"Neural Machine Translation & Multilingual AI", c:"Applied"},
+  {id:"28",n:"AI in Education - Personalised Learning & EdTech", c:"Applied"},
+  {id:"29",n:"Diffusion Models for Video Generation", c:"Emerging"},
+  {id:"30",n:"AI Safety & Alignment - Beyond RLHF", c:"Ethics"},
+];
+
+const CC = {Core:"cc",Applied:"ca",Emerging:"ce",Ethics:"cet",Frontier:"cf"};
+let taken = new Set();
+
+function norm(s){
+  return String(s).replace(/[\u2014\u2013\u2012\-]/g,"-").replace(/\s+/g," ").trim().toLowerCase();
+}
+
+function render() {
+  const av = TOPICS.filter(t => !taken.has(norm(t.n)));
+  const tk = TOPICS.length - av.length;
+  document.getElementById('n-av').textContent = av.length;
+  document.getElementById('n-tk').textContent = tk;
+
+  // Dropdowns
+  ['pt','bt'].forEach((id,i) => {
+    const s = document.getElementById(id);
+    const pv = s.value;
+    s.innerHTML = `<option value="">— Select ${i===0?'your topic':'a backup topic'} —</option>`;
+    av.forEach(t => {
+      const o = document.createElement('option');
+      o.value = t.n;
+      o.textContent = t.n + '  [' + t.c + ']';
+      s.appendChild(o);
+    });
+    if(pv) s.value = pv;
+  });
+
+  // Board
+  document.getElementById('board').innerHTML = TOPICS.map(t => {
+    const is = taken.has(norm(t.n));
+    return `<div class="ti ${is?'t':'a'}">
+      <div class="td ${is?'t':'a'}"></div>
+      <div class="tn">${t.n}</div>
+      <span class="tc ${CC[t.c]||'cc'}">${t.c}</span>
+      ${is?'<span style="font-size:10px;color:var(--gr)">Taken</span>':''}
+    </div>`;
+  }).join('');
+}
+
+// Load taken status — try multiple approaches
+function loadTaken() {
+  document.getElementById('st-msg').innerHTML = '<span class="sp"></span>Checking status...';
+
+  // Approach 1: JSONP script tag
+  const old = document.getElementById('_jt');
+  if(old) old.remove();
+  window._cb = function(data) {
+    if(data && data.topics) {
+      taken = new Set(data.topics.filter(t=>t.status==='Taken').map(t=>norm(t.name)));
+      render();
+      document.getElementById('st-msg').textContent = 'Updated just now';
+      setTimeout(()=>document.getElementById('st-msg').textContent='',3000);
+    }
+  };
+  const s = document.createElement('script');
+  s.id = '_jt';
+  s.src = AS + '?action=getTopics&callback=_cb';
+  s.onerror = tryFetch;
+  document.head.appendChild(s);
+
+  // Timeout fallback
+  setTimeout(()=>{
+    if(document.getElementById('st-msg').textContent.includes('Checking'))
+      tryFetch();
+  }, 5000);
+}
+
+async function tryFetch() {
+  try {
+    const r = await fetch('https://corsproxy.io/?' + encodeURIComponent(AS + '?action=getTopics'));
+    const d = await r.json();
+    if(d && d.topics) {
+      taken = new Set(d.topics.filter(t=>t.status==='Taken').map(t=>norm(t.name)));
+      render();
+      document.getElementById('st-msg').textContent = 'Updated';
+      setTimeout(()=>document.getElementById('st-msg').textContent='',3000);
+    }
+  } catch(e) {
+    document.getElementById('st-msg').textContent = '';
+  }
+}
+
+function refresh() { loadTaken(); }
+
+// Submit
+async function go() {
+  const m1n=g('m1n'),m1r=g('m1r'),m2n=g('m2n'),m2r=g('m2r'),m3n=g('m3n'),m3r=g('m3r');
+  const em=g('em'),pt=g('pt'),bt=g('bt');
+  if(!m1n||!m1r||!em||!pt||!bt) return err('Missing Fields','Please fill Member 1 name, roll number, email and both topic choices.');
+  if(pt===bt) return err('Same Topic','Primary and backup must be different.');
+  if(!em.includes('@')) return err('Invalid Email','Enter a valid email address.');
+  const btn=document.getElementById('sbtn');
+  btn.disabled=true; btn.textContent='Submitting...'; hideErr();
+  try {
+    const p = new URLSearchParams({action:'register',m1name:m1n,m1roll:m1r,m2name:m2n||'',m2roll:m2r||'',m3name:m3n||'',m3roll:m3r||'',email:em,primary:pt,backup:bt});
+    const res = await fetch(AS+'?'+p);
+    const d = await res.json();
+    if(d.status==='confirmed'||d.status==='backup'){
+      document.getElementById('fc').style.display='none';
+      const sc=document.getElementById('sc'); sc.classList.add('show');
+      document.getElementById('sc-t').textContent=d.topic;
+      if(d.status==='backup') document.getElementById('sc-x').textContent='Note: Your primary was taken. Backup topic assigned.';
+      loadTaken();
+    } else if(d.status==='duplicate'){
+      err('Already Registered','A registration exists for Roll No: '+m1r+'. Contact faculty if this is an error.');
+      btn.disabled=false; btn.textContent='Register My Team';
+    } else {
+      err('Both Topics Taken','Both choices already taken. Please refresh and pick different topics.');
+      btn.disabled=false; btn.textContent='Register My Team'; loadTaken();
+    }
+  } catch(e){
+    err('Submission Failed','Could not reach the server. Please try again.');
+    btn.disabled=false; btn.textContent='Register My Team';
+  }
+}
+
+function g(id){return document.getElementById(id).value.trim();}
+function err(t,m){const a=document.getElementById('ae');document.getElementById('ae-t').textContent=t;document.getElementById('ae-m').textContent=m;a.classList.add('show');a.scrollIntoView({behavior:'smooth',block:'nearest'});}
+function hideErr(){document.getElementById('ae').classList.remove('show');}
+
+// ── START ──
+render();        // populate dropdowns immediately
+loadTaken();     // update taken status in background
+setInterval(loadTaken, 60000);
+</script>
+</body>
+</html>
